@@ -1,0 +1,91 @@
+{
+  "theme": "Dark",
+  "archetype": "Archetype 5 (Luxury) infused with warm human elements",
+  "design_philosophy": "Matte Luxury with Glassmorphism 2.0. Avoid AI-cliché purple/teal. Use deep, tactile matte grays with a single warm 'jewelry' accent (Warm Copper) to represent ARYA's personal, motivational character. High blur, low opacity glass for depth.",
+  "colors": {
+    "background": "#0C0C0E",
+    "surface": "#16161A",
+    "surface_glass": "rgba(255, 255, 255, 0.03)",
+    "primary": "#E97F45",
+    "primary_hover": "#D66D35",
+    "text_main": "#EDEDED",
+    "text_muted": "#8A8A93",
+    "border_subtle": "rgba(255, 255, 255, 0.06)",
+    "error": "#EF4444",
+    "success": "#10B981"
+  },
+  "typography": {
+    "headings": {
+      "family": "Outfit, sans-serif",
+      "weights": ["300", "400", "500"]
+    },
+    "body": {
+      "family": "Manrope, sans-serif",
+      "weights": ["400", "500"]
+    },
+    "code": {
+      "family": "JetBrains Mono, monospace",
+      "weights": ["400"]
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl tracking-tight font-light",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-medium",
+      "h3": "text-xl sm:text-2xl tracking-tight",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm text-muted"
+    }
+  },
+  "layout_and_spacing": {
+    "sidebar": "w-72 border-r border-white/5 bg-[#0C0C0E]/80 backdrop-blur-xl flex flex-col h-screen fixed md:relative z-40",
+    "main_content": "flex-1 flex flex-col h-screen relative bg-[#0C0C0E]",
+    "composer_container": "absolute bottom-0 w-full max-w-4xl mx-auto px-4 pb-6 pt-10 bg-gradient-to-t from-[#0C0C0E] via-[#0C0C0E]/80 to-transparent",
+    "composer_input": "flex items-end gap-2 bg-white/5 border border-white/10 rounded-3xl px-4 py-3 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.4)]",
+    "padding_scale": "Use generous padding: p-4 for cards, p-6 for modals, gap-6 for lists.",
+    "border_radius": "rounded-2xl for modals/cards, rounded-full for buttons/composer pill."
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#E97F45] text-white rounded-full px-6 py-2.5 font-medium transition-all hover:bg-[#D66D35] hover:-translate-y-0.5 shadow-[0_0_15px_rgba(233,127,69,0.3)]",
+      "glass_icon": "p-2 rounded-full bg-white/5 border border-white/5 hover:bg-white/10 transition-colors text-[#EDEDED]"
+    },
+    "chat_bubbles": {
+      "user": "bg-white/5 border border-white/10 rounded-2xl rounded-tr-sm px-5 py-3.5 max-w-[80%] backdrop-blur-md",
+      "ai": "bg-transparent px-5 py-3.5 max-w-[90%] text-white"
+    },
+    "file_preview_card": "flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-3 backdrop-blur-md w-48",
+    "glass_panel": "bg-white/[0.03] border border-white/5 backdrop-blur-xl rounded-2xl shadow-xl",
+    "settings_modal": "bg-[#16161A]/95 border border-white/10 backdrop-blur-2xl rounded-3xl p-8 shadow-2xl"
+  },
+  "motion_and_interaction": {
+    "hover": "transition-all duration-300 ease-out",
+    "entrance": "Use framer-motion for smooth y-axis reveals (initial={{ opacity: 0, y: 10 }}, animate={{ opacity: 1, y: 0 }})",
+    "typing_indicator": "Three small glowing dots (bg-[#E97F45]) staggering opacity.",
+    "focus": "focus:outline-none focus:ring-1 focus:ring-[#E97F45]/50"
+  },
+  "icons_and_assets": {
+    "icon_library": "lucide-react",
+    "images": [
+      {
+        "category": "auth_landing_background",
+        "url": "https://images.unsplash.com/photo-1608501821300-4f99e58bba77?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGVsZWdhbnQlMjBkYXJrJTIwc2xhdGUlMjB0ZXh0dXJlJTIwZmx1aWR8ZW58MHx8fHwxNzgyNTczNTg5fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Dark blue and black fluid art for the login/landing page background behind glassmorphism panels."
+      },
+      {
+        "category": "arya_ai_avatar",
+        "url": "https://images.unsplash.com/photo-1604076947037-d909e2f10fca?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdsb3dpbmclMjBvcmIlMjB3YXJtfGVufDB8fHx8MTc4MjU3MzYwNXww&ixlib=rb-4.1.0&q=85",
+        "description": "Warm glowing orb serving as the visual representation/avatar of ARYA AI."
+      }
+    ]
+  },
+  "testing": {
+    "attributes": "All interactive elements MUST include data-testid attributes (e.g., data-testid='send-message-btn', data-testid='sidebar-toggle', data-testid='model-selector')."
+  },
+  "specific_features": {
+    "auth_landing": "Centered glass card over the fluid background. Google Sign-in button + clear 'Continue as Guest' secondary action.",
+    "model_selector": "Subtle glassmorphism pill dropdown at the top of the chat or within the composer.",
+    "camera_mic_buttons": "Integrated elegantly inside the composer input field as circular glass icon buttons.",
+    "markdown_code": "Code blocks must have a dark matte background (#111113) with Mac-style window controls (red/yellow/green dots) and a copy button. Syntax highlighting uses subtle pastel tones.",
+    "admin_dashboard": "Follows 'Progressive Disclosure'. Single north star metric at top. Banners/charts use soft borders and frosted glass, rather than solid blocks."
+  },
+  "instructions_to_main_agent": "Use standard HTML/Tailwind for main layouts (like sidebar and chat area) to maintain full control over the Glassmorphism 2.0 depth. Use Shadcn for complex interactives (Dropdowns, Dialogs, Select) but heavily customize them to remove the default Vercel look by changing backgrounds to white/5 and adding heavy backdrop-blur. Ensure all components are responsive (mobile sidebar becomes a drawer)."
+}
